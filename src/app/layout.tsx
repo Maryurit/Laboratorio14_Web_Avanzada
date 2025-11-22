@@ -1,0 +1,84 @@
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import { personalInfo } from '@/lib/data'
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL(personalInfo.siteUrl),
+  title: {
+    default: `${personalInfo.name} - ${personalInfo.title}`,
+    template: `%s | ${personalInfo.name}`,
+  },
+  description: personalInfo.description,
+  keywords: [
+    'developer name',
+    'full name',
+    'next.js',
+    'react',
+    'typescript',
+    'portfolio',
+  ],
+  authors: [{ name: personalInfo.name }],
+  creator: personalInfo.name,
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: personalInfo.siteUrl,
+    title: `${personalInfo.name} - ${personalInfo.title}`,
+    description: personalInfo.description,
+    siteName: personalInfo.name,
+    images: [
+      {
+        url: '/bg-image.jpg',
+        width: 1200,
+        height: 600,
+        alt: `${personalInfo.name} - Portfolio`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${personalInfo.name} - ${personalInfo.title}`,
+    description: personalInfo.description,
+    images: ['/bg-image.jpg'],
+    creator: '@humanario',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    google: 'google-site-verification-code',
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" className={inter.variable}>
+      <body className="min-h-screen bg-background font-sans antialiased">
+        <Header />
+        <main className="container mx-auto px-4 py-8">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  )
+}
